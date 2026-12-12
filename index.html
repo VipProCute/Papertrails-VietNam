@@ -90,6 +90,69 @@ button.primary:hover{background:#d9553a}
 #qTag{gap:8px;pointer-events:auto}#qTag[hidden]{display:none}#qTag small{font-size:14px;color:var(--cham)}#qTag button.link{font-size:14px;padding:2px 4px;margin-left:auto}#qArrow{flex:none;transition:transform .25s}
 .qsheet{align-items:flex-end;padding-bottom:12vh;background:rgba(43,30,12,.18)}.qsheet .card{max-width:440px;padding:18px 22px}.qsheet h2{font-size:32px}.qrew{font-size:13.5px;color:var(--cham)}.qkeys{font-size:12.5px;opacity:.6}
 @media (pointer:coarse){.qkeys{display:none}}
+
+/* Touch controls share the same buttons and game state across rotations. */
+@media (pointer:coarse), (max-width:600px) {
+  :root{--edge:clamp(9px,2vmin,18px);--foot:calc(var(--edge) + env(safe-area-inset-bottom))}
+  button,button.link{min-height:44px;touch-action:manipulation}
+  .sheet{padding:var(--edge);z-index:10}
+  .card,.qsheet .card{padding:16px;touch-action:pan-y;overscroll-behavior:contain}
+  .card h1{font-size:clamp(30px,9vw,46px)}
+  .card h2{font-size:28px}
+  .card p,#modeNote{font-size:14px;line-height:1.45}
+  #start ul,#start h1+p,.qkeys{display:none}
+  #start .touchIntro{display:block;margin:14px 0;color:var(--cham)}
+  #start .row{justify-content:center;gap:8px}
+  #start .modes button,.maptools button,.jhead button{font-size:18px;padding:4px 9px}
+  #bStart,#bGo{flex:1;padding:8px;font-size:22px}
+  #best:not(:empty){width:100%;text-align:center}
+  #bReset{font-size:14px;opacity:.8}
+  .maptools button{min-width:44px}
+  #mapCanvas{height:min(62dvh,calc(100dvh - 164px));flex:none}
+  #photoCanvas{max-height:calc(100dvh - 168px);flex:none}
+  .jhead button{white-space:nowrap}
+  .jhead h2 span{font-size:20px}
+  .jgrid{grid-template-columns:repeat(auto-fill,minmax(min(145px,100%),1fr));gap:10px}
+  #hud{left:var(--edge);top:var(--edge);gap:5px;align-items:flex-start;width:min(365px,calc(100% - 90px))}
+  #hud .tag{max-width:100%;font-size:clamp(15px,2vmin,19px);gap:3px 9px;padding:4px 7px;flex-wrap:wrap;white-space:normal;line-height:1.12}
+  #hud #stam{height:12px;padding:1px;width:155px}
+  #items span{white-space:nowrap}
+  #qTag span{flex:1;min-width:0}
+  #qTag button.link{min-width:44px}
+  #topR{top:var(--edge);right:var(--edge);z-index:6;max-width:none}
+  #topR #bSet{font-size:18px;padding:6px;width:62px;background:var(--cham);color:white}
+  #setPop{width:min(255px,90vw);max-height:calc(100dvh - 80px);overflow:auto;touch-action:pan-y}
+  #setPop button{flex:none;font-size:18px;padding:5px 10px}
+  #pad{right:var(--edge);bottom:var(--foot);gap:10px}
+  #pad button{width:clamp(90px,16vmin,115px);height:clamp(50px,9vmin,68px);font-size:19px;padding:4px}
+  #bRun{background:var(--son);color:white}
+  #actBtn{left:var(--edge);bottom:var(--foot);transform:none;max-width:calc(100vw - 150px);font-size:20px;padding:8px 12px}
+  #toast,#warn{width:max-content;max-width:92vw;white-space:normal;font-size:19px}
+  #toast{bottom:calc(var(--foot) + 160px)}
+  #warn{top:32%;padding:5px 10px}
+  #stampPop{top:68px;font-size:17px}
+  @media (orientation:landscape) and (max-height:540px){
+    #start .card{max-width:810px;display:grid;grid-template-columns:1fr 1fr;column-gap:22px;padding:8px 14px}
+    #start h1{font-size:27px}
+    #start .row{gap:4px}
+    #bStart,#bGo{font-size:19px;padding:4px}
+    #start .touchIntro{grid-column:1;grid-row:2 / span 2;margin:4px 0;font-size:13px}
+    #start .modes,#start #modeNote,#start .row{grid-column:2}
+    #start .modes{grid-row:1}
+    #start .row:has(#bStart){grid-row:4}
+    #start .row:has(#dailyLink){grid-row:3}
+    #start #modeNote{grid-row:2}
+    #start .row:last-child{margin:0!important;grid-column:1;grid-row:4;align-self:center}
+    #start #modeNote{margin:0}
+    #hud{width:38vw;gap:3px}
+    #hud .tag{font-size:15px;padding:3px 6px}
+    #setPop{display:grid;grid-template-columns:1fr 1fr;width:min(390px,85vw)}
+    #setPop[hidden]{display:none}
+    #toast{bottom:12%;max-width:50vw}
+    #warn{top:8%;max-width:32vw;left:56%;font-size:16px}
+    .qsheet{padding-bottom:var(--edge)}
+  }
+}
 </style>
 </head>
 <body>
@@ -117,6 +180,7 @@ button.primary:hover{background:#d9553a}
   <div class="card">
     <h1>Papertrails Việt Nam</h1>
     <p>Một chuyến đi bộ thong thả khám phá văn hoá Việt Nam, với đồ hoạ theo phong cách giấy gấp thủ công. Bạn đội nón lá đi từ đồng bằng sông Hồng lên Tây Bắc, rồi xuôi về Nam Trung Bộ, Tây Nguyên, Đông Nam Bộ và Tây Nam Bộ. La bàn ở góc trái chỉ vùng bạn chưa tới.</p>
+    <p class="touchIntro" hidden>Giữ và rê để đi. Giữ thêm <b>Chạy</b> để tăng tốc. Chạm <b>Ném bánh</b> để dụ chó.<br><br>Theo la bàn khám phá sáu vùng. Mở <b>Menu</b> để xem bản đồ, sổ tem và chụp ảnh.</p>
     <ul>
       <li><span>Đi</span>W A S D hoặc phím mũi tên. Trên điện thoại, chạm và giữ vào chỗ muốn tới.</li>
       <li><span>Chạy</span>Giữ Shift. Chạy tốn sức, thanh xanh hết thì phải đi bộ.</li>
@@ -153,6 +217,26 @@ button.primary:hover{background:#d9553a}
 <div class="sheet" id="photoSheet" hidden role="dialog" aria-label="Ảnh bưu thiếp"><div class="card photocard"><div class="photohead"><h2>Ảnh bưu thiếp</h2><button id="photoClose" type="button">Đóng</button></div><canvas id="photoCanvas"></canvas><div class="row"><button id="photoDownload" type="button">Tải về</button><button id="photoShare" type="button" hidden>Chia sẻ</button></div></div></div>
 <div id="err" hidden></div>
 
+<script>
+(()=>{
+  const touch=matchMedia('(pointer:coarse), (max-width:600px)');
+  const bar=document.getElementById('topR'), toggle=document.getElementById('bSet');
+  const menu=document.getElementById('setPop'), tools=[...bar.children].filter(el=>el!==toggle&&el!==menu);
+  function layout(){
+    if(!menu.hidden) toggle.click();
+    if(touch.matches) menu.prepend(...tools);
+    else bar.prepend(...tools);
+    toggle.textContent=touch.matches?'Menu':'⚙';
+    toggle.title=touch.matches?'Menu':'Cài đặt';
+    toggle.setAttribute('aria-label',toggle.title);
+  }
+  tools.forEach(button=>button.addEventListener('click',()=>{
+    if(touch.matches&&!menu.hidden) toggle.click();
+  }));
+  touch.addEventListener('change',layout);
+  layout();
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="src/util.js"></script>
 <script src="src/art.js"></script>
